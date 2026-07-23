@@ -16,6 +16,9 @@ public class Desarrolladora {
     @Column(name = "nombre_desarrolladora", nullable = false)
     private String nombre_desarrolladora;
 
+   @Column(name = "lanzamiento_desarrolladora", nullable = false)
+    private Integer lanzamiento_desarrolladora;
+
     public Integer getId() {
         return id;
     }
@@ -30,5 +33,13 @@ public class Desarrolladora {
 
     public void setNombre_desarrolladora(String nombre_desarrolladora) {
         this.nombre_desarrolladora = nombre_desarrolladora;
+    }
+
+    public Integer getLanzamiento_desarrolladora() {
+        return lanzamiento_desarrolladora;
+    }
+
+    public void setLanzamiento_desarrolladora(Integer lanzamiento_desarrolladora) {
+        this.lanzamiento_desarrolladora = lanzamiento_desarrolladora;
     }
 }
