@@ -51,4 +51,8 @@ public class Purchase {
     public void setClientId(Integer clientId) {
         this.clientId = clientId;
     }
+
+    public boolean isEmpty() {
+        return this.purchaseId == null;
+    }
 }
