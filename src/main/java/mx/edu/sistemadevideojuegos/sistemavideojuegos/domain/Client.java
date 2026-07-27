@@ -3,8 +3,7 @@ package mx.edu.sistemadevideojuegos.sistemavideojuegos.domain;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Cliente {
-
+public class Client {
     private Integer clientId;
     private String name;
     private String lastName;
@@ -12,9 +11,9 @@ public class Cliente {
     private String email;
     private String celphone;
     private String direction;
-    private List<Compra> purchases = new ArrayList<>();
+    private List<Purchase> purchases = new ArrayList<>();
 
-    public Cliente() {
+    public Client(){
     }
 
     public Integer getClientId() {
@@ -73,11 +72,11 @@ public class Cliente {
         this.direction = direction;
     }
 
-    public List<Compra> getPurchases() {
+    public List<Purchase> getPurchases() {
         return purchases;
     }
 
-    public void setPurchases(List<Compra> purchases) {
+    public void setPurchases(List<Purchase> purchases) {
         this.purchases = purchases;
     }
 }

@@ -1,6 +1,6 @@
 package mx.edu.sistemadevideojuegos.sistemavideojuegos.persistence.mapper;
 
-import mx.edu.sistemadevideojuegos.sistemavideojuegos.domain.Cliente;
+import mx.edu.sistemadevideojuegos.sistemavideojuegos.domain.Client;
 import org.mapstruct.InheritInverseConfiguration;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -18,9 +18,9 @@ public interface ClienteMapper {
             @Mapping(source = "celular", target = "celphone"),
             @Mapping(source = "direccion", target = "direction")
     })
-    Cliente toDomain(mx.edu.sistemadevideojuegos.sistemavideojuegos.persistence.entity.Cliente entity);
+    Client toDomain(mx.edu.sistemadevideojuegos.sistemavideojuegos.persistence.entity.Cliente entity);
 
     @InheritInverseConfiguration
     @Mapping(target = "compras", ignore = true)
-    mx.edu.sistemadevideojuegos.sistemavideojuegos.persistence.entity.Cliente toEntity(Cliente cliente);
+    mx.edu.sistemadevideojuegos.sistemavideojuegos.persistence.entity.Cliente toEntity(Client client);
 }

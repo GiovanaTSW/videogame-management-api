@@ -2,15 +2,14 @@ package mx.edu.sistemadevideojuegos.sistemavideojuegos.domain;
 
 import java.time.LocalDate;
 
-public class Compra {
-
+public class Purchase {
     private Integer purchaseId;
     private LocalDate date;
     private Double total;
     private String paymentMethod;
     private Integer clientId;
 
-    public Compra() {
+    public Purchase() {
     }
 
     public Integer getPurchaseId() {

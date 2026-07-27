@@ -1,6 +1,6 @@
 package mx.edu.sistemadevideojuegos.sistemavideojuegos.persistence.mapper;
 
-import mx.edu.sistemadevideojuegos.sistemavideojuegos.domain.Compra;
+import mx.edu.sistemadevideojuegos.sistemavideojuegos.domain.Purchase;
 import org.mapstruct.InheritInverseConfiguration;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -15,9 +15,9 @@ public interface CompraMapper {
             @Mapping(source = "metodoPago", target = "paymentMethod"),
             @Mapping(source = "cliente.cliente_id", target = "clientId")
     })
-    Compra toDomain(mx.edu.sistemadevideojuegos.sistemavideojuegos.persistence.entity.Compra entity);
+    Purchase toDomain(mx.edu.sistemadevideojuegos.sistemavideojuegos.persistence.entity.Compra entity);
 
     @InheritInverseConfiguration
     @Mapping(target = "cliente", ignore = true)
-    mx.edu.sistemadevideojuegos.sistemavideojuegos.persistence.entity.Compra toEntity(Compra domain);
+    mx.edu.sistemadevideojuegos.sistemavideojuegos.persistence.entity.Compra toEntity(Purchase purchase);
 }
