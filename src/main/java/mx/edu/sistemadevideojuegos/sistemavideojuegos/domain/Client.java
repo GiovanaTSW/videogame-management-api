@@ -9,7 +9,7 @@ public class Client {
     private String lastName;
     private Integer age;
     private String email;
-    private String celphone;
+    private String cellphone;
     private String direction;
     private List<Purchase> purchases = new ArrayList<>();
 
@@ -57,11 +57,11 @@ public class Client {
     }
 
     public String getCelphone() {
-        return celphone;
+        return cellphone;
     }
 
     public void setCelphone(String celphone) {
-        this.celphone = celphone;
+        this.cellphone = celphone;
     }
 
     public String getDirection() {

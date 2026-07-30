@@ -12,7 +12,7 @@ public class Genero {
     private Integer generoId;
 
     @Column(name = "nombre_genero", nullable = false)
-    private Integer nombreGenero;
+    private String nombreGenero;
 
     public Integer getGeneroId() {
         return generoId;
@@ -22,11 +22,11 @@ public class Genero {
         this.generoId = generoId;
     }
 
-    public Integer getNombreGenero() {
+    public String getNombreGenero() {
         return nombreGenero;
     }
 
-    public void setNombreGenero(Integer nombreGenero) {
+    public void setNombreGenero(String nombreGenero) {
         this.nombreGenero = nombreGenero;
     }
 }

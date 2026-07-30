@@ -7,6 +7,9 @@ import java.util.Optional;
 
 public interface PurchaseRepository {
     List<Purchase> getAll();
+    Optional<Purchase> getById(int purchaseId);
     Optional<List<Purchase>> getByClient(int clientId);
+    List<Purchase> getByPaymentMethod(String paymentMethod);
     Purchase save(Purchase purchase);
+    void delete(Integer purchaseId);
 }

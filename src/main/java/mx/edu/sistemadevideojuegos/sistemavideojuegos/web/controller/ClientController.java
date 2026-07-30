@@ -1,6 +1,5 @@
 package mx.edu.sistemadevideojuegos.sistemavideojuegos.web.controller;
 
-import mx.edu.sistemadevideojuegos.sistemavideojuegos.domain.Client;
 import mx.edu.sistemadevideojuegos.sistemavideojuegos.persistence.crud.ClienteCrudRepository;
 import mx.edu.sistemadevideojuegos.sistemavideojuegos.persistence.entity.Cliente;
 import org.springframework.beans.factory.annotation.Autowired;
