@@ -7,6 +7,6 @@ import java.util.Optional;
 
 public interface PurchaseRepository {
     List<Purchase> getAll();
-    Optional<List<Purchase>> getByClientId(int clientId); // O List<Purchase> dependiendo de cómo lo use tu servicio
+    Optional<List<Purchase>> getByClient(int clientId);
     Purchase save(Purchase purchase);
 }

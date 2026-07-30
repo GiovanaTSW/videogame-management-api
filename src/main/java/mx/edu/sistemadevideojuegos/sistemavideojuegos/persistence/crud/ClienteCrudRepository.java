@@ -8,5 +8,4 @@ import java.util.Optional;
 
 @Repository
 public interface ClienteCrudRepository extends CrudRepository<Cliente, Integer> {
-    Optional<Cliente> findByIdCliente(Integer clienteId);
 }
