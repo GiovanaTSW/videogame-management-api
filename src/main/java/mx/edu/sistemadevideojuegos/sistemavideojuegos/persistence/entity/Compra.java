@@ -3,6 +3,7 @@ package mx.edu.sistemadevideojuegos.sistemavideojuegos.persistence.entity;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
+import java.util.List;
 
 @Entity
 @Table(name = "compra")
@@ -16,12 +17,12 @@ public class Compra {
     @Column(name = "fecha_compra", nullable = false)
     private LocalDate fechaCompra;
 
-    @Column(name = "total", nullable = false)
     private Double total;
 
-    @Column(name = "metodo_pago", nullable = false, length = 50)
+    @Column(name = "metodo_pago")
     private String metodoPago;
 
+    //Relación con cliente: muchas compras para un cliente
     @ManyToOne
     @JoinColumn(name = "cliente_id", nullable = false)
     private Cliente cliente;

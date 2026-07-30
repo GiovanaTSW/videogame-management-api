@@ -4,12 +4,13 @@ import jakarta.persistence.*;
 
 import java.util.List;
 
+@Entity
+@Table(name = "detalle_compra")
 public class DetalleCompra {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-
-    @Column(name = "detalle_compra", nullable = false)
-    private Integer detalle_compra;
+    private Integer detalleCompraId;
 
     @ManyToOne
     @JoinColumn(name = "compra_id", nullable = false)
@@ -19,20 +20,21 @@ public class DetalleCompra {
     @JoinColumn(name = "cliente_id", nullable = false)
     private Cliente cliente;
 
-    @OneToMany
+    @ManyToOne
     @JoinColumn(name = "videojuego_id", nullable = false)
-    private List<Videojuego> videojuegos;
+    private Videojuego videojuego;
 
     private Integer cantidad;
 
-    private double precio_unitario;
+    @Column(name = "precio_unitario", nullable = false)
+    private double precioUnitario;
 
-    public Integer getDetalle_compra() {
-        return detalle_compra;
+    public Integer getDetalleCompraId() {
+        return detalleCompraId;
     }
 
-    public void setDetalle_compra(Integer detalle_compra) {
-        this.detalle_compra = detalle_compra;
+    public void setDetalleCompraId(Integer detalleCompraId) {
+        this.detalleCompraId = detalleCompraId;
     }
 
     public Compra getCompra() {
@@ -51,12 +53,12 @@ public class DetalleCompra {
         this.cliente = cliente;
     }
 
-    public List<Videojuego> getVideojuegos() {
-        return videojuegos;
+    public Videojuego getVideojuego() {
+        return videojuego;
     }
 
-    public void setVideojuegos(List<Videojuego> videojuegos) {
-        this.videojuegos = videojuegos;
+    public void setVideojuego(Videojuego videojuego) {
+        this.videojuego = videojuego;
     }
 
     public Integer getCantidad() {
@@ -67,11 +69,11 @@ public class DetalleCompra {
         this.cantidad = cantidad;
     }
 
-    public double getPrecio_unitario() {
-        return precio_unitario;
+    public double getPrecioUnitario() {
+        return precioUnitario;
     }
 
-    public void setPrecio_unitario(double precio_unitario) {
-        this.precio_unitario = precio_unitario;
+    public void setPrecioUnitario(double precioUnitario) {
+        this.precioUnitario = precioUnitario;
     }
 }

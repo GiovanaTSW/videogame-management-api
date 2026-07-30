@@ -1,39 +1,29 @@
 package mx.edu.sistemadevideojuegos.sistemavideojuegos.persistence.entity;
 
 import jakarta.persistence.*;
-import java.util.ArrayList;
 import java.util.List;
 
 @Entity
 @Table(name = "cliente")
+
 public class Cliente {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "cliente_id")
     private Integer cliente_id;
 
-    @Column(name = "nombre", nullable = false)
     private String nombre;
-
-    @Column(name = "apellido", nullable = false)
     private String apellido;
-
-    @Column(name = "edad", nullable = false)
     private Integer edad;
-
-    @Column(name = "correo", nullable = false)
     private String correo;
-
-    @Column(name = "celular", nullable = false)
     private String celular;
-
-    @Column(name = "direccion", nullable = false)
     private String direccion;
 
     //Un Cliente tiene muchas compras
-    @OneToMany(mappedBy = "cliente", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Compra> compras = new ArrayList<>();
+    @OneToMany(mappedBy = "cliente")
+    private List<Compra> compras;
+
+    public Cliente() {}
 
     public Integer getCliente_id() {
         return cliente_id;
@@ -99,3 +89,4 @@ public class Cliente {
         this.compras = compras;
     }
 }
+

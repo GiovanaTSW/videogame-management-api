@@ -2,19 +2,20 @@ package mx.edu.sistemadevideojuegos.sistemavideojuegos.persistence.entity;
 
 import jakarta.persistence.*;
 
+@Entity
+@Table(name = "videojuego")
 public class Videojuego {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
 
-    @Column(name = "videojuego", nullable = false)
-    private Integer videojuego_id;
+    @Column(name = "videojuego_id", nullable = false)
+    private Integer videojuegoId;
 
-    @Column(name = "nombre", nullable = false)
     private String nombre;
 
     @Column(name = "anio_lanzamiento", nullable = false)
-    private Integer anio_lanzamiento;
+    private Integer anioLanzamiento;
 
     @ManyToOne
     @JoinColumn(name = "desarrolladora_id", nullable = false)
@@ -28,12 +29,12 @@ public class Videojuego {
     @JoinColumn(name = "consola_id", nullable = false)
     private Consola consola;
 
-    public Integer getVideojuego_id() {
-        return videojuego_id;
+    public Integer getVideojuegoId() {
+        return videojuegoId;
     }
 
-    public void setVideojuego_id(Integer videojuego_id) {
-        this.videojuego_id = videojuego_id;
+    public void setVideojuegoId(Integer videojuegoId) {
+        this.videojuegoId = videojuegoId;
     }
 
     public String getNombre() {
@@ -44,12 +45,12 @@ public class Videojuego {
         this.nombre = nombre;
     }
 
-    public Integer getAnio_lanzamiento() {
-        return anio_lanzamiento;
+    public Integer getAnioLanzamiento() {
+        return anioLanzamiento;
     }
 
-    public void setAnio_lanzamiento(Integer anio_lanzamiento) {
-        this.anio_lanzamiento = anio_lanzamiento;
+    public void setAnioLanzamiento(Integer anioLanzamiento) {
+        this.anioLanzamiento = anioLanzamiento;
     }
 
     public Desarrolladora getDesarrolladora() {
