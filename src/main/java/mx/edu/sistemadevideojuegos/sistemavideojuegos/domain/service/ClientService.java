@@ -1,7 +1,11 @@
 package mx.edu.sistemadevideojuegos.sistemavideojuegos.domain.service;
 
 import mx.edu.sistemadevideojuegos.sistemavideojuegos.domain.Client;
+import mx.edu.sistemadevideojuegos.sistemavideojuegos.domain.Purchase;
+import mx.edu.sistemadevideojuegos.sistemavideojuegos.domain.PurchaseDetail;
 import mx.edu.sistemadevideojuegos.sistemavideojuegos.domain.repository.ClientRepository;
+import mx.edu.sistemadevideojuegos.sistemavideojuegos.domain.repository.PurchaseDetailRepository;
+import mx.edu.sistemadevideojuegos.sistemavideojuegos.domain.repository.PurchaseRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -10,9 +14,15 @@ import java.util.Optional;
 @Service
 public class ClientService {
     private final ClientRepository clientRepository;
+    private final PurchaseRepository purchaseRepository;
+    private final PurchaseDetailRepository purchaseDetailRepository;
 
-    public ClientService(ClientRepository clientRepository) {
+    public ClientService(ClientRepository clientRepository,
+                         PurchaseRepository purchaseRepository,
+                         PurchaseDetailRepository purchaseDetailRepository) {
         this.clientRepository = clientRepository;
+        this.purchaseRepository = purchaseRepository;
+        this.purchaseDetailRepository = purchaseDetailRepository;
     }
 
     public List<Client> getAll() {
@@ -40,6 +50,23 @@ public class ClientService {
     }
 
     public void delete(Integer id) {
+        Optional<List<Purchase>> purchasesOpt = purchaseRepository.getByClient(id);
+
+        if (purchasesOpt.isPresent()) {
+            for (Purchase purchase : purchasesOpt.get()) {
+
+                //Primero hay que borrar los detalles de la compra
+                List<PurchaseDetail> details = purchaseDetailRepository.getByPurchase(purchase.getPurchaseId());
+                for (PurchaseDetail detail : details) {
+                    purchaseDetailRepository.delete(detail.getPurchaseDetailId());
+                }
+
+                //Luego borra la compra
+                purchaseRepository.delete(purchase.getPurchaseId());
+            }
+        }
+
+        //Borra finalmente al cliente
         clientRepository.delete(id);
     }
 }

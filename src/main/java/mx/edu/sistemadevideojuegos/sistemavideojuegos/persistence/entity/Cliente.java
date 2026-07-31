@@ -19,6 +19,9 @@ public class Cliente {
     private String celular;
     private String direccion;
 
+    @Column(name = "contrasena", nullable = false)
+    private String contrasena;
+
     //Un Cliente tiene muchas compras
     @OneToMany(mappedBy = "cliente")
     private List<Compra> compras;
@@ -87,6 +90,14 @@ public class Cliente {
 
     public void setCompras(List<Compra> compras) {
         this.compras = compras;
+    }
+
+    public String getContrasena() {
+        return contrasena;
+    }
+
+    public void setContrasena(String contrasena) {
+        this.contrasena = contrasena;
     }
 }
 

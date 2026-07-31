@@ -12,6 +12,7 @@ public class Client {
     private String cellphone;
     private String direction;
     private List<Purchase> purchases = new ArrayList<>();
+    private String password;
 
     public Client(){
     }
@@ -78,5 +79,21 @@ public class Client {
 
     public void setPurchases(List<Purchase> purchases) {
         this.purchases = purchases;
+    }
+
+    public String getCellphone() {
+        return cellphone;
+    }
+
+    public void setCellphone(String cellphone) {
+        this.cellphone = cellphone;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
     }
 }

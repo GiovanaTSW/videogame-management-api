@@ -30,7 +30,9 @@ public class CompraRepository implements PurchaseRepository {
 
     @Override
     public List<Purchase> getAll() {
-        return List.of();
+        List<Purchase> result = new ArrayList<>();
+        crudRepository.findAll().forEach(e -> result.add(mapper.toDomain(e)));
+        return result;
     }
 
     @Override
