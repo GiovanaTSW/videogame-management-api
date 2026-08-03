@@ -6,9 +6,14 @@ import mx.edu.sistemadevideojuegos.sistemavideojuegos.persistence.crud.ClienteCr
 import mx.edu.sistemadevideojuegos.sistemavideojuegos.persistence.crud.CompraCrudRepository;
 import mx.edu.sistemadevideojuegos.sistemavideojuegos.persistence.crud.DetalleCompraCrudRepository;
 import mx.edu.sistemadevideojuegos.sistemavideojuegos.persistence.crud.VideojuegoCrudRepository;
+import mx.edu.sistemadevideojuegos.sistemavideojuegos.persistence.entity.Cliente;
+import mx.edu.sistemadevideojuegos.sistemavideojuegos.persistence.entity.Compra;
 import mx.edu.sistemadevideojuegos.sistemavideojuegos.persistence.entity.DetalleCompra;
+import mx.edu.sistemadevideojuegos.sistemavideojuegos.persistence.entity.Videojuego;
 import mx.edu.sistemadevideojuegos.sistemavideojuegos.persistence.mapper.DetalleCompraMapper;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Repository;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -73,9 +78,21 @@ public class CompraDetalleRepository implements PurchaseDetailRepository {
     public PurchaseDetail save(PurchaseDetail purchaseDetail) {
         DetalleCompra entity = mapper.toEntity(purchaseDetail);
 
-        compraCrudRepository.findById(purchaseDetail.getPurchaseId()).ifPresent(entity::setCompra);
-        clienteCrudRepository.findById(purchaseDetail.getClientId()).ifPresent(entity::setCliente);
-        videojuegoCrudRepository.findById(purchaseDetail.getVideogameId()).ifPresent(entity::setVideojuego);
+        Compra compra = compraCrudRepository.findById(purchaseDetail.getPurchaseId())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
+                        "No existe una compra con id " + purchaseDetail.getPurchaseId()));
+
+        Cliente cliente = clienteCrudRepository.findById(purchaseDetail.getClientId())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
+                        "No existe un cliente con id " + purchaseDetail.getClientId()));
+
+        Videojuego videojuego = videojuegoCrudRepository.findById(purchaseDetail.getVideogameId())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
+                        "No existe un videojuego con id " + purchaseDetail.getVideogameId()));
+
+        entity.setCompra(compra);
+        entity.setCliente(cliente);
+        entity.setVideojuego(videojuego);
 
         return mapper.toDomain(crudRepository.save(entity));
     }
