@@ -50,10 +50,19 @@ public class ClientService {
     }
 
     public Client save(Client client) {
-        client.setPassword(passwordEncoder.encode(client.getPassword()));
-        if (client.getRole() == null || client.getRole().isBlank()) {
-            client.setRole("USER");
+        if (client.getPassword() == null || client.getPassword().isBlank()) {
+            throw new IllegalArgumentException("El cliente debe incluir un password");
         }
+        client.setPassword(passwordEncoder.encode(client.getPassword()));
+
+        String role = client.getRole();
+        if (role == null || role.isBlank()) {
+            role = "ROLE_USER";
+        } else if (!role.startsWith("ROLE_")) {
+            role = "ROLE_" + role.toUpperCase();
+        }
+        client.setRole(role);
+
         return clientRepository.save(client);
     }
 
@@ -62,19 +71,14 @@ public class ClientService {
 
         if (purchasesOpt.isPresent()) {
             for (Purchase purchase : purchasesOpt.get()) {
-
-                //Primero hay que borrar los detalles de la compra
                 List<PurchaseDetail> details = purchaseDetailRepository.getByPurchase(purchase.getPurchaseId());
                 for (PurchaseDetail detail : details) {
                     purchaseDetailRepository.delete(detail.getPurchaseDetailId());
                 }
-
-                //Luego borra la compra
                 purchaseRepository.delete(purchase.getPurchaseId());
             }
         }
 
-        //Borra finalmente al cliente
         clientRepository.delete(id);
     }
 }

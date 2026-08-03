@@ -71,7 +71,8 @@ public class ClientController {
                                           "age": 25,
                                           "email": "ana.garcia@email.com",
                                           "celphone": "9991234567",
-                                          "direction": "Calle Falsa 123, Merida"
+                                          "direction": "Calle Falsa 123, Merida",
+                                          "password": "hola"
                                         }
                                         """
                             )

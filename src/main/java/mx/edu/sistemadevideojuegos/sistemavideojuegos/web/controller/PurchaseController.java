@@ -25,7 +25,7 @@ public class PurchaseController {
         this.purchaseService = purchaseService;
     }
 
-    @GetMapping
+    @GetMapping("/{id}")
     @Operation(summary = "Get purchase by ID", description = "Returns a purchase by its ID if it exists")
     @ApiResponse(responseCode = "200", description = "Purchase found successfully")
     @ApiResponse(responseCode = "404", description = "Purchase not found")
