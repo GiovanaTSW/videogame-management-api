@@ -18,9 +18,8 @@ public class Cliente {
     private String correo;
     private String celular;
     private String direccion;
-
-    @Column(name = "contrasena", nullable = false)
     private String contrasena;
+    private String rol;
 
     //Un Cliente tiene muchas compras
     @OneToMany(mappedBy = "cliente")
@@ -98,6 +97,14 @@ public class Cliente {
 
     public void setContrasena(String contrasena) {
         this.contrasena = contrasena;
+    }
+
+    public String getRol() {
+        return rol;
+    }
+
+    public void setRol(String rol) {
+        this.rol = rol;
     }
 }
 

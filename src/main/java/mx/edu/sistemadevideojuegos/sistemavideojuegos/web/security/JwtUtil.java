@@ -1,5 +1,6 @@
 package mx.edu.sistemadevideojuegos.sistemavideojuegos.web.security;
 
+import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.stereotype.Component;
@@ -14,9 +15,11 @@ public class JwtUtil {
     private final SecretKey key = Keys.hmacShaKeyFor(SECRET.getBytes());
     private final long EXPIRATION_MS = 3600000; // 1 hora
 
-    public String generateToken(String email) {
+    // Recibe el email Y el rol
+    public String generateToken(String email, String role) {
         return Jwts.builder()
                 .subject(email)
+                .claim("role", role) // Guardamos el rol en el token
                 .issuedAt(new Date())
                 .expiration(new Date(System.currentTimeMillis() + EXPIRATION_MS))
                 .signWith(key)
@@ -24,12 +27,20 @@ public class JwtUtil {
     }
 
     public String extractEmail(String token) {
+        return getClaims(token).getSubject();
+    }
+
+    // Método para extraer el rol del token
+    public String extractRole(String token) {
+        return getClaims(token).get("role", String.class);
+    }
+
+    private Claims getClaims(String token) {
         return Jwts.parser()
                 .verifyWith(key)
                 .build()
                 .parseSignedClaims(token)
-                .getPayload()
-                .getSubject();
+                .getPayload();
     }
 
     public boolean isTokenValid(String token) {
