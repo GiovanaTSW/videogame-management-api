@@ -38,10 +38,14 @@ public class JwtFilter extends OncePerRequestFilter {
                 String email = jwtUtil.extractEmail(token);
                 String role = jwtUtil.extractRole(token);
 
+                System.out.println("=== JWT DEBUG === email=" + email + " role=" + role);
+
                 // Asignamos la autoridad dinámica según el token en lugar de un valor estático
                 List<SimpleGrantedAuthority> authorities = (role != null)
                         ? List.of(new SimpleGrantedAuthority(role))
                         : List.of(new SimpleGrantedAuthority("ROLE_USER"));
+
+                System.out.println("=== JWT DEBUG === authorities=" + authorities);
 
                 UsernamePasswordAuthenticationToken authToken =
                         new UsernamePasswordAuthenticationToken(email, null, authorities);
@@ -49,7 +53,11 @@ public class JwtFilter extends OncePerRequestFilter {
                 authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 
                 SecurityContextHolder.getContext().setAuthentication(authToken);
+            } else {
+                System.out.println("=== JWT DEBUG === token inválido o expirado");
             }
+        } else {
+            System.out.println("=== JWT DEBUG === no se recibió header Authorization con formato Bearer");
         }
 
         filterChain.doFilter(request, response);

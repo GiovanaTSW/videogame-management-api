@@ -18,6 +18,7 @@ public interface ClienteMapper {
             @Mapping(source = "celular", target = "celphone"),
             @Mapping(source = "direccion", target = "direction"),
             @Mapping(source = "contrasena", target = "password"),
+            @Mapping(source = "rol", target = "role")
     })
     Client toDomain(mx.edu.sistemadevideojuegos.sistemavideojuegos.persistence.entity.Cliente entity);
 

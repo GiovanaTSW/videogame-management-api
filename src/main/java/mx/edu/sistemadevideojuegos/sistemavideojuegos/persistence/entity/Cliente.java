@@ -106,5 +106,6 @@ public class Cliente {
     public void setRol(String rol) {
         this.rol = rol;
     }
+
 }
 

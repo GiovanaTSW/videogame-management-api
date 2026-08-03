@@ -6,6 +6,7 @@ import mx.edu.sistemadevideojuegos.sistemavideojuegos.domain.PurchaseDetail;
 import mx.edu.sistemadevideojuegos.sistemavideojuegos.domain.repository.ClientRepository;
 import mx.edu.sistemadevideojuegos.sistemavideojuegos.domain.repository.PurchaseDetailRepository;
 import mx.edu.sistemadevideojuegos.sistemavideojuegos.domain.repository.PurchaseRepository;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -16,13 +17,16 @@ public class ClientService {
     private final ClientRepository clientRepository;
     private final PurchaseRepository purchaseRepository;
     private final PurchaseDetailRepository purchaseDetailRepository;
+    private final PasswordEncoder passwordEncoder;
 
     public ClientService(ClientRepository clientRepository,
                          PurchaseRepository purchaseRepository,
-                         PurchaseDetailRepository purchaseDetailRepository) {
+                         PurchaseDetailRepository purchaseDetailRepository,
+                         PasswordEncoder passwordEncoder) {
         this.clientRepository = clientRepository;
         this.purchaseRepository = purchaseRepository;
         this.purchaseDetailRepository = purchaseDetailRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     public List<Client> getAll() {
@@ -46,6 +50,10 @@ public class ClientService {
     }
 
     public Client save(Client client) {
+        client.setPassword(passwordEncoder.encode(client.getPassword()));
+        if (client.getRole() == null || client.getRole().isBlank()) {
+            client.setRole("USER");
+        }
         return clientRepository.save(client);
     }
 
