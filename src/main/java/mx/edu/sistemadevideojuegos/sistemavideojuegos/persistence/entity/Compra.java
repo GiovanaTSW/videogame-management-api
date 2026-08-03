@@ -3,6 +3,7 @@ package mx.edu.sistemadevideojuegos.sistemavideojuegos.persistence.entity;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -26,6 +27,12 @@ public class Compra {
     @ManyToOne
     @JoinColumn(name = "cliente_id", nullable = false)
     private Cliente cliente;
+
+    // Relación Maestro-Detalle: una compra tiene varios detalles.
+    // cascade = ALL -> al guardar/borrar la Compra, se guardan/borran sus detalles automáticamente.
+    // orphanRemoval = true -> si un detalle se quita de la lista, se borra de la BD también.
+    @OneToMany(mappedBy = "compra", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<DetalleCompra> detalles = new ArrayList<>();
 
     public Compra() {}
 
@@ -67,5 +74,13 @@ public class Compra {
 
     public void setCliente(Cliente cliente) {
         this.cliente = cliente;
+    }
+
+    public List<DetalleCompra> getDetalles() {
+        return detalles;
+    }
+
+    public void setDetalles(List<DetalleCompra> detalles) {
+        this.detalles = detalles;
     }
 }

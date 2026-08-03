@@ -59,27 +59,32 @@ public class PurchaseController {
     }
 
     @PostMapping
-    @Operation(summary = "Create a new purchase", description = "Registers a new purchase and returns the created purchase",
+    @Operation(summary = "Create a new purchase", description = "Registers a new purchase together with its detail lines (videogames purchased). " +
+            "The purchase details are persisted automatically thanks to a cascade relationship, in a single transaction.",
             requestBody = @io.swagger.v3.oas.annotations.parameters.RequestBody(
                     required = true,
                     content = @Content(
                             examples = @ExampleObject(
-                                    name = "Example Purchase",
+                                    name = "Example Purchase with details",
                                     value = """
                                         {
-                                          "date": "2026-07-30",
-                                          "total": 999.99,
+                                          "date": "2026-08-04",
+                                          "total": 1499.98,
                                           "paymentMethod": "Tarjeta de credito",
-                                          "clientId": 1
+                                          "clientId": 1,
+                                          "details": [
+                                            { "videogameId": 1, "quantity": 2, "unitPrice": 599.99 },
+                                            { "videogameId": 3, "quantity": 1, "unitPrice": 300.00 }
+                                          ]
                                         }
                                         """
                             )
                     )
             )
     )
-    @ApiResponse(responseCode = "201", description = "Purchase created successfully")
+    @ApiResponse(responseCode = "201", description = "Purchase (and its details) created successfully")
     @ApiResponse(responseCode = "400", description = "Invalid purchase data")
-    @ApiResponse(responseCode = "404", description = "Client not found")
+    @ApiResponse(responseCode = "404", description = "Client or videogame not found")
     @ApiResponse(responseCode = "500", description = "Internal server error")
     public ResponseEntity<Purchase> create(@RequestBody Purchase purchase) {
         return new ResponseEntity<>(purchaseService.save(purchase), HttpStatus.CREATED);

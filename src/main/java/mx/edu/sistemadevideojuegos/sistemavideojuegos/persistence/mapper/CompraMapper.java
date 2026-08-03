@@ -13,11 +13,13 @@ public interface CompraMapper {
             @Mapping(source = "fechaCompra", target = "date"),
             @Mapping(source = "total", target = "total"),
             @Mapping(source = "metodoPago", target = "paymentMethod"),
-            @Mapping(source = "cliente.cliente_id", target = "clientId")
+            @Mapping(source = "cliente.cliente_id", target = "clientId"),
+            @Mapping(target = "details", ignore = true)
     })
     Purchase toDomain(mx.edu.sistemadevideojuegos.sistemavideojuegos.persistence.entity.Compra entity);
 
     @InheritInverseConfiguration
     @Mapping(target = "cliente", ignore = true)
+    @Mapping(target = "detalles", ignore = true)
     mx.edu.sistemadevideojuegos.sistemavideojuegos.persistence.entity.Compra toEntity(Purchase purchase);
 }

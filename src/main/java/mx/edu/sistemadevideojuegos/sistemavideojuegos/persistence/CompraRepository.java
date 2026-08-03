@@ -1,13 +1,19 @@
 package mx.edu.sistemadevideojuegos.sistemavideojuegos.persistence;
 
 import mx.edu.sistemadevideojuegos.sistemavideojuegos.domain.Purchase;
+import mx.edu.sistemadevideojuegos.sistemavideojuegos.domain.PurchaseDetailItem;
 import mx.edu.sistemadevideojuegos.sistemavideojuegos.domain.repository.PurchaseRepository;
 import mx.edu.sistemadevideojuegos.sistemavideojuegos.persistence.crud.ClienteCrudRepository;
 import mx.edu.sistemadevideojuegos.sistemavideojuegos.persistence.crud.CompraCrudRepository;
+import mx.edu.sistemadevideojuegos.sistemavideojuegos.persistence.crud.VideojuegoCrudRepository;
 import mx.edu.sistemadevideojuegos.sistemavideojuegos.persistence.entity.Cliente;
 import mx.edu.sistemadevideojuegos.sistemavideojuegos.persistence.entity.Compra;
+import mx.edu.sistemadevideojuegos.sistemavideojuegos.persistence.entity.DetalleCompra;
+import mx.edu.sistemadevideojuegos.sistemavideojuegos.persistence.entity.Videojuego;
 import mx.edu.sistemadevideojuegos.sistemavideojuegos.persistence.mapper.CompraMapper;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Repository;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,13 +24,16 @@ public class CompraRepository implements PurchaseRepository {
 
     private final CompraCrudRepository crudRepository;
     private final ClienteCrudRepository clienteCrudRepository;
+    private final VideojuegoCrudRepository videojuegoCrudRepository;
     private final CompraMapper mapper;
 
     public CompraRepository(CompraCrudRepository crudRepository,
                             ClienteCrudRepository clienteCrudRepository,
+                            VideojuegoCrudRepository videojuegoCrudRepository,
                             CompraMapper mapper) {
         this.crudRepository = crudRepository;
         this.clienteCrudRepository = clienteCrudRepository;
+        this.videojuegoCrudRepository = videojuegoCrudRepository;
         this.mapper = mapper;
     }
 
@@ -67,10 +76,35 @@ public class CompraRepository implements PurchaseRepository {
         Compra entity = mapper.toEntity(purchase);
 
         Cliente cliente = clienteCrudRepository.findById(purchase.getClientId())
-                .orElseThrow(() -> new RuntimeException("Cliente no encontrado con id: " + purchase.getClientId()));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
+                        "No existe un cliente con id " + purchase.getClientId()));
         entity.setCliente(cliente);
 
-        return mapper.toDomain(crudRepository.save(entity));
+        // Construye los detalles (Maestro-Detalle) y los enlaza a la compra ANTES de guardar.
+        // Gracias al cascade = ALL en Compra.detalles, un solo save() persiste todo junto.
+        if (purchase.getDetails() != null && !purchase.getDetails().isEmpty()) {
+            List<DetalleCompra> detalles = new ArrayList<>();
+
+            for (PurchaseDetailItem item : purchase.getDetails()) {
+                Videojuego videojuego = videojuegoCrudRepository.findById(item.getVideogameId())
+                        .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
+                                "No existe un videojuego con id " + item.getVideogameId()));
+
+                DetalleCompra detalle = new DetalleCompra();
+                detalle.setVideojuego(videojuego);
+                detalle.setCliente(cliente);
+                detalle.setCantidad(item.getQuantity());
+                detalle.setPrecioUnitario(item.getUnitPrice());
+                detalle.setCompra(entity); // referencia obligatoria hacia el "padre"
+
+                detalles.add(detalle);
+            }
+
+            entity.setDetalles(detalles);
+        }
+
+        Compra saved = crudRepository.save(entity);
+        return mapper.toDomain(saved);
     }
 
     @Override

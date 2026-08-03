@@ -1,6 +1,7 @@
 package mx.edu.sistemadevideojuegos.sistemavideojuegos.domain;
 
 import java.time.LocalDate;
+import java.util.List;
 
 public class Purchase {
     private Integer purchaseId;
@@ -8,6 +9,10 @@ public class Purchase {
     private Double total;
     private String paymentMethod;
     private Integer clientId;
+
+    // Lista de videojuegos que se compraron en esta transacción.
+    // Al crear la Purchase, estos detalles se guardan automáticamente (cascade).
+    private List<PurchaseDetailItem> details;
 
     public Purchase() {
     }
@@ -50,6 +55,14 @@ public class Purchase {
 
     public void setClientId(Integer clientId) {
         this.clientId = clientId;
+    }
+
+    public List<PurchaseDetailItem> getDetails() {
+        return details;
+    }
+
+    public void setDetails(List<PurchaseDetailItem> details) {
+        this.details = details;
     }
 
     public boolean isEmpty() {
