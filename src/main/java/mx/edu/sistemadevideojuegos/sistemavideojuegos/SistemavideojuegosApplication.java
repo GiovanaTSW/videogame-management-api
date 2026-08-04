@@ -8,11 +8,11 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @OpenAPIDefinition(
 		info = @Info(
-				title = "API Sistema de Videojuego",
+				title = "API Videogame System",
 				version = "1.0.0",
-				description = "### Sistema de una tienda de videojuegos"
+				description = "### System of a Videogame shop"
 		),
-		security = @SecurityRequirement(name = "Autenticación de la API")
+		security = @SecurityRequirement(name = "Authenticator of Token")
 )
 
 @SpringBootApplication
